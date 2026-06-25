@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz · Madurez en Redes Sociales · Brando Maco</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   TOKENS — Brando Maco Brand System
+   Azul    #007AFB  (primario)
+   Amarillo #FFF300 (acento energético)
+   Teal    #00E0B8  (acento secundario)
+   Oscuro  #242424  (texto / fondos dark)
+   Claro   #EDEDED  (fondos / bordes)
+   Tipografía: Space Grotesk (display) · Inter (body)
+═══════════════════════════════════════ */
+:root {
+  --blue:    #007AFB;
+  --yellow:  #FFF300;
+  --teal:    #00E0B8;
+  --dark:    #242424;
+  --light:   #EDEDED;
+  --white:   #FFFFFF;
+
+  /* Derivados */
+  --blue-dk:  #0062CC;
+  --blue-lt:  #D6EAFF;
+  --teal-lt:  #C8FBF4;
+  --yellow-dk:#B8B000;
+  --dark-60:  #666666;
+  --dark-30:  #AAAAAA;
+  --dark-10:  #F0F0F0;
+
+  --radius:  6px;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --transition: .18s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--dark);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Layout ── */
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ── Header barra superior ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 2px solid var(--blue);
+  position: sticky;
+  top: 0;
+  background: var(--dark);
+  z-index: 10;
+}
+.topbar-brand {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--white);
+  line-height: 1.3;
+}
+
+/* ── Screens ── */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ════════════════════════════════
+   PANTALLA INTRO
+════════════════════════════════ */
+.intro-wrap {
+  padding: 64px 0 48px;
+}
+.intro-eyebrow {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.intro-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: var(--blue);
+  border-radius: 1px;
+}
+.intro-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+  color: var(--dark);
+  margin-bottom: 20px;
+}
+.intro-title em {
+  font-style: normal;
+  color: var(--blue);
+}
+.intro-desc {
+  font-size: 16px;
+  color: var(--dark-60);
+  line-height: 1.7;
+  max-width: 520px;
+  margin-bottom: 40px;
+}
+.intro-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 48px;
+}
+.pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dark);
+  background: var(--light);
+  border: none;
+  border-radius: 20px;
+  padding: 5px 14px;
+}
+.btn-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  background: var(--blue);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+.btn-start:hover { background: var(--blue-dk); transform: translateY(-1px); }
+.btn-start svg { width: 16px; height: 16px; }
+
+.intro-divider {
+  margin: 56px 0 40px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue) 0%, var(--teal) 50%, transparent 100%);
+  border-radius: 1px;
+}
+.intro-model-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--dark-60);
+  margin-bottom: 20px;
+}
+.intro-matrix {
+  display: grid;
+  grid-template-columns: 80px repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.mx-corner { background: none; }
+.mx-col-hd {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--dark-30);
+  text-align: center;
+  padding: 6px 4px;
+}
+.mx-row-hd {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--dark-30);
+  display: flex;
+  align-items: center;
+  padding-right: 8px;
+  line-height: 1.2;
+}
+.mx-cell {
+  background: var(--light);
+  border: 1.5px solid var(--light);
+  border-radius: 4px;
+  padding: 10px 6px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dark-30);
+  line-height: 1.3;
+}
+.mx-cell.highlight {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--yellow);
+  font-weight: 700;
+}
+.mx-axis-x {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0 0 80px;
+  font-size: 10px;
+  color: var(--dark-30);
+}
+
+/* ════════════════════════════════
+   PANTALLA QUIZ
+════════════════════════════════ */
+.quiz-wrap { padding: 36px 0; }
+
+.prog-header { margin-bottom: 32px; }
+.prog-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.prog-axis {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.prog-count {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark-30);
+}
+.prog-track {
+  height: 3px;
+  background: var(--light);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue) 0%, var(--teal) 100%);
+  border-radius: 2px;
+  transition: width .4s ease;
+}
+
+.q-number {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--dark-30);
+  margin-bottom: 12px;
+}
+.q-text {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 3vw, 22px);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.35;
+  color: var(--dark);
+  margin-bottom: 28px;
+}
+
+.opts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 36px; }
+.opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1.5px solid var(--light);
+  border-radius: var(--radius);
+  cursor: pointer;
+  background: var(--white);
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+  text-align: left;
+  width: 100%;
+}
+.opt:hover {
+  border-color: var(--blue);
+  background: var(--blue-lt);
+  transform: translateX(3px);
+}
+.opt.on {
+  border-color: var(--blue);
+  background: var(--blue-lt);
+  transform: translateX(3px);
+}
+.opt-indicator {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--light);
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: border-color var(--transition), background var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.opt.on .opt-indicator {
+  border-color: var(--blue);
+  background: var(--blue);
+}
+.opt-indicator-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--white);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.opt.on .opt-indicator-dot { opacity: 1; }
+.opt-label {
+  font-size: 14px;
+  color: var(--dark-60);
+  line-height: 1.5;
+  transition: color var(--transition);
+}
+.opt.on .opt-label { color: var(--dark); font-weight: 600; }
+
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 2px solid var(--light);
+}
+.btn-prev {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dark-60);
+  background: none;
+  border: 1.5px solid var(--light);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+.btn-prev:hover { background: var(--light); color: var(--dark); }
+.btn-prev:disabled { opacity: .3; cursor: not-allowed; }
+.btn-next {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--blue);
+  border: none;
+  border-radius: var(--radius);
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+.btn-next:hover { background: var(--blue-dk); transform: translateY(-1px); }
+.btn-next:disabled { opacity: .3; cursor: not-allowed; transform: none; }
+
+/* ════════════════════════════════
+   PANTALLA RESULTADO
+════════════════════════════════ */
+.result-wrap { padding: 48px 0; }
+
+.result-hero {
+  margin-bottom: 40px;
+  padding-bottom: 40px;
+  border-bottom: 2px solid var(--light);
+}
+.result-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.result-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 2px;
+  background: var(--blue);
+  border-radius: 1px;
+}
+.result-name {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 6vw, 52px);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+.result-tag {
+  font-size: 16px;
+  color: var(--dark-60);
+  margin-bottom: 24px;
+}
+
+/* Scores */
+.scores-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.score-card {
+  background: var(--light);
+  border: none;
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.score-card:first-child { border-top: 3px solid var(--blue); }
+.score-card:last-child  { border-top: 3px solid var(--teal); }
+.score-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--dark-30);
+  margin-bottom: 10px;
+}
+.score-bar-track {
+  height: 4px;
+  background: var(--white);
+  border-radius: 2px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.score-bar-fill {
+  height: 4px;
+  border-radius: 2px;
+  transition: width .8s cubic-bezier(.4,0,.2,1);
+}
+#bar-net { background: linear-gradient(90deg, var(--blue), var(--teal)); }
+#bar-act { background: linear-gradient(90deg, var(--teal), var(--yellow)); }
+.score-value {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--dark);
+  letter-spacing: -.02em;
+  margin-bottom: 6px;
+}
+.score-desc {
+  font-size: 12px;
+  color: var(--dark-60);
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+/* Sección labels */
+.result-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--dark-30);
+  margin-bottom: 12px;
+}
+.result-desc {
+  font-size: 15px;
+  color: var(--dark-60);
+  line-height: 1.8;
+  margin-bottom: 40px;
+  padding: 20px 24px;
+  background: var(--light);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+/* Posición en la matriz */
+.matrix-section {
+  margin-bottom: 40px;
+  padding-bottom: 40px;
+  border-bottom: 2px solid var(--light);
+}
+.result-matrix {
+  display: grid;
+  grid-template-columns: 72px repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.rm-corner { }
+.rm-col-hd {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--dark-30);
+  text-align: center;
+  padding: 6px 4px;
+}
+.rm-row-hd {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--dark-30);
+  display: flex;
+  align-items: center;
+  padding-right: 8px;
+  line-height: 1.2;
+}
+.rm-cell {
+  background: var(--light);
+  border: 1.5px solid var(--light);
+  border-radius: 4px;
+  padding: 12px 6px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dark-30);
+  line-height: 1.3;
+  transition: all var(--transition);
+}
+.rm-cell.active-cell {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--yellow);
+  font-weight: 700;
+  transform: scale(1.05);
+}
+.rm-cell.adjacent {
+  background: var(--light);
+  border-color: var(--light);
+  color: var(--dark-30);
+}
+.rm-axis-x {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0 0 72px;
+  font-size: 10px;
+  color: var(--dark-30);
+}
+
+/* Significado del rol */
+.role-meaning {
+  margin-bottom: 40px;
+  padding-bottom: 40px;
+  border-bottom: 2px solid var(--light);
+}
+.role-meaning-card {
+  background: var(--dark);
+  border-radius: var(--radius);
+  padding: 28px 28px 24px;
+  color: var(--white);
+  border-top: 3px solid var(--yellow);
+}
+.role-meaning-name {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+.role-meaning-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  margin-bottom: 16px;
+  line-height: 1.2;
+  color: var(--white);
+}
+.role-meaning-body {
+  font-size: 14px;
+  color: var(--light);
+  line-height: 1.8;
+  margin-bottom: 20px;
+  opacity: .8;
+}
+.role-traits {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.role-trait {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--dark-30);
+  line-height: 1.5;
+}
+.role-trait::before {
+  content: '—';
+  color: var(--yellow);
+  flex-shrink: 0;
+}
+
+/* Próximos pasos */
+.steps-section { margin-bottom: 40px; }
+.step-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px 0;
+  border-bottom: 1.5px solid var(--light);
+}
+.step-item:last-child { border-bottom: none; }
+.step-num {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--blue);
+  width: 28px;
+  flex-shrink: 0;
+  padding-top: 2px;
+  letter-spacing: -.01em;
+}
+.step-text {
+  font-size: 14px;
+  color: var(--dark-60);
+  line-height: 1.6;
+}
+
+/* Botones resultado */
+.result-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn-restart {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark-60);
+  background: none;
+  border: 1.5px solid var(--light);
+  border-radius: var(--radius);
+  padding: 11px 18px;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+.btn-restart:hover { background: var(--light); color: var(--dark); }
+.btn-compartir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark);
+  background: var(--yellow);
+  border: none;
+  border-radius: var(--radius);
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+.btn-compartir:hover { background: var(--yellow-dk); transform: translateY(-1px); }
+
+/* Footer */
+.footer {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 2px solid var(--light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dark);
+}
+.footer-brand span { color: var(--blue); }
+.footer-credit {
+  font-size: 11px;
+  color: var(--dark-30);
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .topbar { padding: 16px; }
+  .page { padding: 0 16px 60px; }
+  .scores-grid { grid-template-columns: 1fr; }
+  .intro-matrix { grid-template-columns: 60px repeat(3, 1fr); }
+  .result-matrix { grid-template-columns: 60px repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-brand">Diagnóstico de Madurez de los Colaboradores en las redes sociales</div>
+</header>
+
+<main>
+<div class="page">
+
+  <!-- ══ PANTALLA 0: INTRO ══ -->
+  <div id="s0" class="screen active">
+    <div class="intro-wrap">
+      <h1 class="intro-title">
+        Diagnóstico de Madurez<br>de los Colaboradores en<br><em>las redes sociales</em>
+      </h1>
+      <p class="intro-desc">
+        10 preguntas para descubrir en cuál de los 9 estadios del modelo de madurez digital
+        te encuentras hoy — y qué significa ese perfil para tu desarrollo profesional.
+      </p>
+      <div class="intro-pills">
+        <span class="pill">⏱ 5 minutos</span>
+        <span class="pill">✦ 10 preguntas</span>
+        <span class="pill">◎ 9 perfiles posibles</span>
+        <span class="pill">→ Resultado inmediato</span>
+      </div>
+      <button class="btn-start" onclick="iniciar()">
+        Comenzar el diagnóstico
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+
+      <div class="intro-divider"></div>
+
+      <div class="intro-model-label">Los 9 perfiles del modelo</div>
+      <div class="intro-matrix">
+        <div class="mx-corner"></div>
+        <div class="mx-col-hd">Act. baja</div>
+        <div class="mx-col-hd">Act. media</div>
+        <div class="mx-col-hd">Act. alta</div>
+
+        <div class="mx-row-hd">Red alta</div>
+        <div class="mx-cell">Conector</div>
+        <div class="mx-cell">Colaborador</div>
+        <div class="mx-cell">Influencer</div>
+
+        <div class="mx-row-hd">Red media</div>
+        <div class="mx-cell">Networker</div>
+        <div class="mx-cell">Difusor</div>
+        <div class="mx-cell">Líder de opinión</div>
+
+        <div class="mx-row-hd">Red baja</div>
+        <div class="mx-cell">Inactivo</div>
+        <div class="mx-cell">Participante</div>
+        <div class="mx-cell">Entusiasta</div>
+      </div>
+      <div class="mx-axis-x">
+        <span>← Actividad baja</span>
+        <span>Actividad alta →</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PANTALLA 1: QUIZ ══ -->
+  <div id="s1" class="screen">
+    <div class="quiz-wrap">
+      <div class="prog-header">
+        <div class="prog-meta">
+          <div class="prog-axis" id="q-eje">Eje red</div>
+          <div class="prog-count" id="q-count">1 / 10</div>
+        </div>
+        <div class="prog-track">
+          <div class="prog-fill" id="prog" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="q-number" id="q-num">Pregunta 01</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="opts"></div>
+
+      <div class="quiz-nav">
+        <button class="btn-prev" id="btn-prev" onclick="anterior()" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Anterior
+        </button>
+        <button class="btn-next" id="btn-next" onclick="siguiente()" disabled>
+          Siguiente
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PANTALLA 2: RESULTADO ══ -->
+  <div id="s2" class="screen">
+    <div class="result-wrap">
+
+      <div class="result-hero">
+        <div class="result-eyebrow">Tu perfil de madurez digital</div>
+        <div class="result-name" id="r-name">—</div>
+        <div class="result-tag" id="r-tag">—</div>
+
+        <div class="scores-grid">
+          <div class="score-card">
+            <div class="score-label">Eje red</div>
+            <div class="score-bar-track">
+              <div class="score-bar-fill" id="bar-net" style="width:0%"></div>
+            </div>
+            <div class="score-value" id="val-net">—</div>
+            <div class="score-desc" id="desc-net">—</div>
+          </div>
+          <div class="score-card">
+            <div class="score-label">Eje actividad</div>
+            <div class="score-bar-track">
+              <div class="score-bar-fill" id="bar-act" style="width:0%"></div>
+            </div>
+            <div class="score-value" id="val-act">—</div>
+            <div class="score-desc" id="desc-act">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Significado del rol -->
+      <div class="role-meaning">
+        <div class="result-section-label">Qué significa este perfil</div>
+        <div class="role-meaning-card">
+          <div class="role-meaning-name" id="rm-eyebrow">—</div>
+          <div class="role-meaning-title" id="rm-title">—</div>
+          <div class="role-meaning-body" id="rm-body">—</div>
+          <div class="role-traits" id="rm-traits"></div>
+        </div>
+      </div>
+
+      <!-- Posición en la matriz -->
+      <div class="matrix-section">
+        <div class="result-section-label">Tu posición en el modelo de Tribal Impact</div>
+        <div class="result-matrix" id="result-matrix"></div>
+        <div class="rm-axis-x">
+          <span>← Actividad baja</span>
+          <span>Actividad media</span>
+          <span>Actividad alta →</span>
+        </div>
+      </div>
+
+      <!-- Acciones -->
+      <div class="result-actions">
+        <button class="btn-restart" onclick="reiniciar()">
+          ↺ Repetir el quiz
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<footer class="footer" style="max-width:680px;margin:0 auto;padding:0 24px 40px;">
+  <div class="footer-credit">Basado en el Employee Social Media Maturity Model · Diseñado por Brando Maco</div>
+</footer>
+</main>
+
+<script>
+/* ═══════════════════════════════
+   DATA
+═══════════════════════════════ */
+const PREGUNTAS = [
+  /* ── EJE RED ── */
+  {eje:"Red profesional", q:"¿Cuántas conexiones profesionales tienes actualmente en LinkedIn?",
+   ops:[
+    {t:"Menos de 100 o no tengo perfil activo", net:1},
+    {t:"Entre 100 y 300 conexiones", net:2},
+    {t:"Entre 300 y 700 conexiones", net:3},
+    {t:"Entre 700 y 1.500 conexiones", net:4},
+    {t:"Más de 1.500 conexiones", net:5}
+  ]},
+  {eje:"Red profesional", q:"Cuando conoces a alguien en un evento o reunión profesional, ¿qué haces normalmente?",
+   ops:[
+    {t:"Guardo su contacto en el teléfono, pero no lo digitalizo en LinkedIn", net:1},
+    {t:"A veces lo busco en LinkedIn, si me acuerdo", net:2},
+    {t:"Lo invito a conectar en LinkedIn dentro de los dos días siguientes", net:3},
+    {t:"Lo invito y le envío un mensaje personalizado, conectando personas entre sí si veo una oportunidad", net:4}
+  ]},
+  {eje:"Red profesional", q:"¿Cómo describirías la diversidad de tu red profesional online?",
+   ops:[
+    {t:"Principalmente compañeros de trabajo inmediatos o familia", net:1},
+    {t:"Colegas actuales y pasados de mi mismo sector", net:2},
+    {t:"Mezcla de colegas, clientes, proveedores y algunos referentes del sector", net:3},
+    {t:"Red amplia y diversa que incluye líderes, referentes e influencers de mi industria", net:4}
+  ]},
+  {eje:"Red profesional", q:"¿Con qué frecuencia amplías activamente tu red conectando con nuevas personas?",
+   ops:[
+    {t:"Casi nunca — solo si alguien me lo pide", net:1},
+    {t:"Alguna vez, sin un criterio claro", net:2},
+    {t:"Varias veces al mes, de forma intencionada", net:3},
+    {t:"Es parte de mi rutina semanal — construyo red de forma estratégica", net:4}
+  ]},
+  {eje:"Red profesional", q:"¿Cuál es el estado actual de tu perfil de LinkedIn?",
+   ops:[
+    {t:"Incompleto: sin foto o con muy poca información", net:1},
+    {t:"Básico: foto y experiencia, sin titular trabajado ni extracto", net:2},
+    {t:"Completo: todas las secciones rellenadas y actualizadas", net:3},
+    {t:"Optimizado: perfil orientado a mi audiencia con palabras clave, extracto potente y recomendaciones", net:4}
+  ]},
+
+  /* ── EJE ACTIVIDAD ── */
+  {eje:"Actividad social", q:"¿Con qué frecuencia publicas contenido propio en LinkedIn (posts, artículos, vídeos)?",
+   ops:[
+    {t:"Nunca o casi nunca", act:1},
+    {t:"Alguna vez al mes, solo si algo me parece muy relevante", act:2},
+    {t:"Varias veces al mes con cierta regularidad", act:3},
+    {t:"Varias veces a la semana con una temática y estilo definidos", act:4}
+  ]},
+  {eje:"Actividad social", q:"¿Qué tipo de contenido compartes principalmente en redes profesionales?",
+   ops:[
+    {t:"No comparto contenido de ningún tipo", act:1},
+    {t:"Comparto artículos o noticias de otros sin añadir comentario propio", act:2},
+    {t:"Comparto contenido de otros añadiendo mi opinión o reflexión personal", act:3},
+    {t:"Creo y publico contenido original basado en mi experiencia y punto de vista", act:4}
+  ]},
+  {eje:"Actividad social", q:"Cuando ves una publicación interesante en LinkedIn, ¿qué haces habitualmente?",
+   ops:[
+    {t:"Solo la leo — no interactúo nunca", act:1},
+    {t:"Le doy 'me gusta' de vez en cuando", act:2},
+    {t:"Comento cuando algo me genera una opinión clara o me parece muy valioso", act:3},
+    {t:"Comento, comparto, etiqueto a otros y debato — estoy en conversación activa", act:4}
+  ]},
+  {eje:"Actividad social", q:"¿Tu contenido genera engagement más allá de tu red inmediata?",
+   ops:[
+    {t:"No publico, así que no aplica", act:1},
+    {t:"Poco engagement — principalmente de compañeros cercanos", act:2},
+    {t:"Engagement moderado que incluye personas fuera de mi empresa", act:3},
+    {t:"Alto engagement, con reacciones de personas que no conozco y nuevas conexiones entrantes", act:4}
+  ]},
+  {eje:"Actividad social", q:"¿Has recibido oportunidades profesionales (proyectos, invitaciones, colaboraciones) gracias a tu actividad en redes?",
+   ops:[
+    {t:"Nunca — mis redes no tienen impacto visible en mi desarrollo profesional", act:1},
+    {t:"Alguna vez, de forma anecdótica", act:2},
+    {t:"Sí, con cierta regularidad", act:3},
+    {t:"Regularmente — LinkedIn y mis redes son un canal activo de oportunidades para mí", act:4}
+  ]}
+];
+
+/*
+  MATRIZ CORREGIDA — Tribal Impact
+         Act. baja (0)   Act. media (1)   Act. alta (2)
+  Red alta  (0):  Conector      Colaborador    Influencer
+  Red media (1):  Networker     Difusor        Líder de opinión
+  Red baja  (2):  Inactivo      Participante   Entusiasta
+*/
+const MATRIZ_IDS = [
+  ["conector",    "colaborador",  "influencer"],
+  ["networker",   "difusor",      "liderOpinion"],
+  ["inactivo",    "participante", "entusiasta"]
+];
+const MATRIZ_LABELS = [
+  ["Conector",    "Colaborador",  "Influencer"],
+  ["Networker",   "Difusor",      "Líder de opinión"],
+  ["Inactivo",    "Participante", "Entusiasta"]
+];
+const MATRIZ_ROW_LABELS = ["Red alta", "Red media", "Red baja"];
+
+const PERFILES = {
+  inactivo: {
+    n:"Inactivo",
+    tag:"Sin presencia digital profesional",
+    eyebrow:"Perfil 1 de 9",
+    title:"Tu marca profesional aún no existe en el mundo digital",
+    body:"LinkedIn es para ti un CV digital que activas solo cuando buscas trabajo. Tu perfil suele estar incompleto, tienes pocas conexiones y escasa actividad online. El potencial está completamente intacto.",
+    rasgos:[
+      "Perfil de LinkedIn incompleto o sin foto profesional",
+      "Menos de 100 conexiones, mayormente personales",
+      "Sin actividad de publicación ni interacción regular",
+      "Puede ser muy activo en redes personales (Instagram, Facebook)"
+    ],
+    pasos:[
+      "Completa tu perfil de LinkedIn al 100%: foto profesional, titular descriptivo y extracto con tu propuesta de valor",
+      "Conecta con al menos 30 personas que ya conoces: compañeros actuales y anteriores",
+      "Sigue a 5 referentes de tu sector y dedica 10 minutos diarios a leer su contenido"
+    ]
+  },
+  networker: {
+    n:"Networker",
+    tag:"Presencia pasiva, red en construcción",
+    eyebrow:"Perfil 2 de 9",
+    title:"Estás en LinkedIn, pero la red no trabaja para ti todavía",
+    body:"Aceptas conexiones cuando llegan y ocasionalmente envías alguna. Eres más cómodo haciendo networking presencial que digital. La red existe, pero es reactiva.",
+    rasgos:[
+      "Perfil básico en LinkedIn con información mínima",
+      "Acepta invitaciones, pero rara vez toma la iniciativa",
+      "Sin actividad de publicación propia",
+      "Más activo en entornos offline que online"
+    ],
+    pasos:[
+      "Envía 5 invitaciones proactivas esta semana a personas clave de tu área profesional",
+      "Activa notificaciones de al menos 3 referentes de tu sector para leer su contenido con regularidad",
+      "Comenta con criterio al menos una publicación al día durante las próximas dos semanas"
+    ]
+  },
+  conector: {
+    n:"Conector",
+    tag:"Gran red offline, digital en construcción",
+    eyebrow:"Perfil 3 de 9",
+    title:"Eres un conector nato — el reto es llevar eso al mundo digital",
+    body:"Tienes una habilidad natural para conectar personas y una red amplia, pero vive más en tarjetas de visita y WhatsApp que en LinkedIn. Conectas a otros sin esperar nada a cambio.",
+    rasgos:[
+      "Red offline extensa: eventos, reuniones, tarjetas de visita",
+      "Cree genuinamente en el valor de conectar personas entre sí",
+      "No tiene una agenda oculta — conecta porque es parte de su naturaleza",
+      "Presencia digital rezagada respecto a su red presencial"
+    ],
+    pasos:[
+      "Digitaliza tu red: invita en LinkedIn a todos tus contactos clave de los últimos 3 años",
+      "Publica un 'post conector': presenta públicamente a dos personas que crees que deberían conocerse",
+      "Empieza a seguir las conversaciones de tu sector en LinkedIn para entender qué se debate"
+    ]
+  },
+  participante: {
+    n:"Participante",
+    tag:"Curioso y activo, red todavía pequeña",
+    eyebrow:"Perfil 4 de 9",
+    title:"Tienes la actitud correcta — ahora necesitas ampliar tu red",
+    body:"Estás probando el terreno: das 'me gusta', comentas, interactúas. Eres naturalmente curioso/a y esto te posiciona muy bien. Lo que falta es una red más amplia que amplifique tu actividad.",
+    rasgos:[
+      "Ha transferido sus tarjetas de visita a LinkedIn",
+      "Interactúa con contenido de otros con cierta regularidad",
+      "Red pequeña pero con potencial de crecimiento",
+      "Curioso/a por naturaleza — un perfil a seguir de cerca"
+    ],
+    pasos:[
+      "Amplía tu red intencionalmente: conecta con personas que comentan en los mismos hilos que tú",
+      "Establece una rutina diaria de 10 minutos: leer, comentar y enviar al menos una invitación nueva",
+      "Escribe tu primer post propio — una reflexión breve, una pregunta al sector o una lección aprendida"
+    ]
+  },
+  difusor: {
+    n:"Difusor",
+    tag:"Compartes contenido, sin voz propia todavía",
+    eyebrow:"Perfil 5 de 9",
+    title:"Has pasado de consumir a compartir — el siguiente paso es opinar",
+    body:"Distribuyes contenido con tu red con cierta regularidad. Este es el espacio donde encajan las herramientas de employee advocacy, pero sin formación contextual puedes parecer un canal de difusión más.",
+    rasgos:[
+      "Comparte contenido de otros con su red de forma activa",
+      "Red de tamaño medio, suficiente para generar alcance",
+      "Baja producción de contenido propio u original",
+      "Perfil ideal para programas de advocacy corporativo inicial"
+    ],
+    pasos:[
+      "Por cada publicación que compartas, comenta activamente dos publicaciones de otros",
+      "Añade siempre tu punto de vista al compartir: una frase, una opinión, una pregunta",
+      "Responde a todos los comentarios que recibes — cada respuesta amplía tu alcance orgánico"
+    ]
+  },
+  colaborador: {
+    n:"Colaborador",
+    tag:"Red amplia, escuchas y empiezas a opinar",
+    eyebrow:"Perfil 6 de 9",
+    title:"Tu red creció y tu comportamiento cambió: ahora escuchas más",
+    body:"A medida que tu red creció, empezaste a transmitir menos y a valorar más el feedback. Estás formulando tus propias opiniones y escuchando activamente a otros. Tienes la base — el siguiente paso es crear.",
+    rasgos:[
+      "Red amplia construida a lo largo de tiempo",
+      "Ha evolucionado de broadcaster a conversador",
+      "Valora el feedback y la escucha activa",
+      "Empieza a tener opiniones propias formadas sobre su sector"
+    ],
+    pasos:[
+      "Escribe un artículo en LinkedIn sobre algo que hayas aprendido o vivido recientemente en tu trabajo",
+      "Toma una tendencia de tu sector y publica tu análisis en 150-200 palabras, con perspectiva propia",
+      "Proponte para participar en podcasts, mesas redondas o eventos de tu industria como ponente"
+    ]
+  },
+  entusiasta: {
+    n:"Entusiasta",
+    tag:"Muy activo digitalmente, red en crecimiento",
+    eyebrow:"Perfil 7 de 9",
+    title:"Eres altamente activo — ahora necesitas ampliar tu red",
+    body:"Creas contenido propio, tienes opiniones formadas y alta actividad digital, pero tu red todavía es relativamente pequeña. Eres un perfil clave: comprometido con tu empresa, puedes ser uno de sus advocates más potentes.",
+    rasgos:[
+      "Altamente activo en redes sociales profesionales",
+      "Crea contenido original y tiene una perspectiva definida",
+      "Red todavía pequeña — su actividad no llega a mucha gente",
+      "Potencial de advocacy muy alto si está comprometido con la organización"
+    ],
+    pasos:[
+      "Invierte en crecer tu red de forma estratégica: conecta con personas que interactúan con tu contenido",
+      "Equilibra la creación con el networking activo — amplía antes de profundizar",
+      "Habla con tu equipo de RRHH o comunicación: tu energía en redes puede formalizarse como advocacy"
+    ]
+  },
+  liderOpinion: {
+    n:"Líder de opinión",
+    tag:"Experto reconocido, red media y alta actividad",
+    eyebrow:"Perfil 8 de 9",
+    title:"Eres el experto que la organización necesita mostrar al mundo",
+    body:"Eres un experto de conocimiento con enorme credibilidad ante clientes y audiencias externas. Quizás no tienes tiempo de hacer networking activo, pero cuando publicas, tu contenido genera impacto real.",
+    rasgos:[
+      "Alta credibilidad y expertise reconocidos en su sector",
+      "Produce contenido de alto valor cuando encuentra el tiempo",
+      "Red de tamaño medio, pero muy cualificada y relevante",
+      "Perfil frecuente en roles de pre-ventas, consultoría o marketing de producto"
+    ],
+    pasos:[
+      "Establece un calendario de publicación regular: aunque sean 2 posts al mes, la consistencia multiplica el alcance",
+      "Considera formatos de mayor alcance: newsletter propia, colaboraciones externas o ponencias en eventos",
+      "Conecta tu producción de contenido con los objetivos de negocio de tu organización de forma explícita"
+    ]
+  },
+  influencer: {
+    n:"Influencer",
+    tag:"Networker activo y creador de referencia sectorial",
+    eyebrow:"Perfil 9 de 9",
+    title:"Las redes sociales son parte de tu ADN profesional",
+    body:"Tienes una red extensa, creas contenido que posiciona ideas y eres reconocido/a como referente en tu sector. Generas oportunidades de forma orgánica y atraes audiencias hacia tu marca — y la de tu empresa.",
+    rasgos:[
+      "Red amplia y diversa con conexiones estratégicas en su industria",
+      "Crea contenido original que otros comparten y referencian",
+      "Reconocido/a como referente o experto/a en su área",
+      "Genera oportunidades profesionales de forma orgánica y constante"
+    ],
+    pasos:[
+      "Formaliza tu rol como embajador/a de marca dentro de tu organización",
+      "Transfiere tu metodología: forma y acompaña a colegas con menos experiencia digital",
+      "Explora alianzas con otras voces del sector para multiplicar el alcance de tu mensaje conjunto"
+    ]
+  }
+};
+
+/* ═══════════════════════════════
+   STATE
+═══════════════════════════════ */
+let cur = 0;
+let resp = new Array(PREGUNTAS.length).fill(null);
+
+/* ═══════════════════════════════
+   NAVIGATION
+═══════════════════════════════ */
+function mostrar(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function iniciar() {
+  cur = 0;
+  resp = new Array(PREGUNTAS.length).fill(null);
+  renderPregunta();
+  mostrar('s1');
+}
+
+function renderPregunta() {
+  const q = PREGUNTAS[cur];
+  const pct = Math.round((cur / PREGUNTAS.length) * 100);
+
+  document.getElementById('prog').style.width = pct + '%';
+  document.getElementById('q-eje').textContent = q.eje;
+  document.getElementById('q-count').textContent = (cur + 1) + ' / ' + PREGUNTAS.length;
+  document.getElementById('q-num').textContent = 'Pregunta ' + String(cur + 1).padStart(2, '0');
+  document.getElementById('q-text').textContent = q.q;
+
+  let html = '';
+  q.ops.forEach((o, i) => {
+    const on = resp[cur] === i ? 'on' : '';
+    html += `
+      <button class="opt ${on}" onclick="elegir(${i})">
+        <span class="opt-indicator"><span class="opt-indicator-dot"></span></span>
+        <span class="opt-label">${o.t}</span>
+      </button>`;
+  });
+  document.getElementById('opts').innerHTML = html;
+
+  document.getElementById('btn-prev').disabled = cur === 0;
+  const btnNext = document.getElementById('btn-next');
+  btnNext.disabled = resp[cur] === null;
+  btnNext.innerHTML = cur === PREGUNTAS.length - 1
+    ? 'Ver mi resultado <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>'
+    : 'Siguiente <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+}
+
+function elegir(i) {
+  resp[cur] = i;
+  document.querySelectorAll('.opt').forEach((el, idx) => el.classList.toggle('on', idx === i));
+  document.getElementById('btn-next').disabled = false;
+}
+
+function anterior() {
+  if (cur > 0) { cur--; renderPregunta(); }
+}
+
+function siguiente() {
+  if (resp[cur] === null) return;
+  if (cur < PREGUNTAS.length - 1) { cur++; renderPregunta(); }
+  else mostrarResultado();
+}
+
+/* ═══════════════════════════════
+   SCORING
+═══════════════════════════════ */
+function mostrarResultado() {
+  let ns = 0, nc = 0, as = 0, ac = 0;
+  PREGUNTAS.forEach((q, i) => {
+    const o = q.ops[resp[i]];
+    if (!o) return;
+    if (o.net != null) { ns += o.net; nc++; }
+    if (o.act != null) { as += o.act; ac++; }
+  });
+
+  const na = nc > 0 ? ns / nc : 1;
+  const aa = ac > 0 ? as / ac : 1;
+  const np = Math.round((na / 5) * 100);
+  const ap = Math.round((aa / 4) * 100);
+
+  /* Fila de red: 0=alta, 1=media, 2=baja */
+  const filaRed = na > 3.5 ? 0 : na > 2.0 ? 1 : 2;
+  /* Columna de actividad: 0=baja, 1=media, 2=alta */
+  const colAct  = aa > 3.0 ? 2 : aa > 1.8 ? 1 : 0;
+
+  const pk = MATRIZ_IDS[filaRed][colAct];
+  const p  = PERFILES[pk];
+
+  /* ── Llenar resultado ── */
+  document.getElementById('r-name').textContent = p.n;
+  document.getElementById('r-tag').textContent  = p.tag;
+  document.getElementById('rm-eyebrow').textContent = p.eyebrow;
+  document.getElementById('rm-title').textContent   = p.title;
+  document.getElementById('rm-body').textContent    = p.body;
+
+  document.getElementById('rm-traits').innerHTML = p.rasgos
+    .map(r => `<div class="role-trait">${r}</div>`).join('');
+
+  /* ── Construir matriz visual ── */
+  let matHtml = '';
+  // headers columna
+  matHtml += '<div class="rm-corner"></div>';
+  ['Act. baja', 'Act. media', 'Act. alta'].forEach(h => {
+    matHtml += `<div class="rm-col-hd">${h}</div>`;
+  });
+  // filas
+  MATRIZ_LABELS.forEach((fila, fi) => {
+    matHtml += `<div class="rm-row-hd">${MATRIZ_ROW_LABELS[fi]}</div>`;
+    fila.forEach((lbl, ci) => {
+      const isYou    = fi === filaRed && ci === colAct;
+      const adjacent = Math.abs(fi - filaRed) <= 1 && Math.abs(ci - colAct) <= 1 && !isYou;
+      const cls = isYou ? 'active-cell' : adjacent ? 'adjacent' : '';
+      matHtml += `<div class="rm-cell ${cls}">${lbl}${isYou ? '<br><small style="font-size:10px;color:#FFF300;font-weight:600">← tú</small>' : ''}</div>`;
+    });
+  });
+  document.getElementById('result-matrix').innerHTML = matHtml;
+
+  /* ── Descripciones de eje según nivel ── */
+  const descNet = filaRed === 0
+    ? 'Red amplia y diversa. Conectas con líderes, referentes y personas clave de tu sector de forma activa y estratégica.'
+    : filaRed === 1
+    ? 'Red en desarrollo. Tienes conexiones profesionales relevantes, pero aún hay margen para ampliarla y diversificarla.'
+    : 'Red incipiente. Tus conexiones profesionales online son limitadas. Este es tu mayor campo de crecimiento.';
+
+  const descAct = colAct === 2
+    ? 'Alta actividad. Publicas, comentas e interactúas con regularidad. Tu presencia digital genera impacto visible.'
+    : colAct === 1
+    ? 'Actividad moderada. Participas en redes con cierta frecuencia, pero tu producción de contenido propio es todavía limitada.'
+    : 'Actividad baja. Tu presencia digital es principalmente de consumo. Interactúas poco o nada de forma pública.';
+
+  document.getElementById('desc-net').textContent = descNet;
+  document.getElementById('desc-act').textContent = descAct;
+
+  /* ── Barras y valores ── */
+  mostrar('s2');
+
+  setTimeout(() => {
+    document.getElementById('bar-net').style.width = np + '%';
+    document.getElementById('bar-act').style.width = ap + '%';
+    document.getElementById('val-net').textContent = na.toFixed(1) + ' / 5';
+    document.getElementById('val-act').textContent = aa.toFixed(1) + ' / 4';
+  }, 300);
+}
+
+function reiniciar() {
+  resp = new Array(PREGUNTAS.length).fill(null);
+  cur = 0;
+  mostrar('s0');
+}
+
+function compartir() {
+  const nombre = document.getElementById('r-name').textContent;
+  const tag    = document.getElementById('r-tag').textContent;
+  alert('Tu perfil: ' + nombre + ' — ' + tag + '\n\nComparte tu resultado con tu facilitador o equipo.');
+}
+</script>
+</body>
+</html>
